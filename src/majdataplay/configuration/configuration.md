@@ -293,6 +293,7 @@
 | `DisplayRuntimeInfo` | 布尔 | `true` | **显示帧率和版本号**, 在右上角显示帧率和版本号 |
 | `Resolution` | 字符串 | `"1080x1920"` | **分辨率** <mark>隐藏</mark>, 仅桌面端存在 |
 | `FullScreen` | 布尔 | `true` | **强制全屏** <mark>隐藏</mark>, 仅桌面端存在 |
+| `ExclusiveFullScreen` | 布尔 | `true` | **独占全屏** <mark>隐藏</mark>, 全屏时使用独占全屏模式. 关闭后全屏为无边框窗口. 仅桌面端存在 |
 | `Topmost` | 布尔 | `false` | **窗口置顶** <mark>隐藏</mark>, 保持窗口置顶. 仅桌面端存在 |
 | `MainScreenTransform` | 布尔 | `false` | **自定义画面比例**, 自定义主画面的缩放和位置. 移动端默认为 `true` |
 | `MainScreenScale` | 浮点 | `1.0` | **主屏缩放**, 调整主画面整体大小. 范围 `0.05`~`1.5`, 步进 `0.01` |

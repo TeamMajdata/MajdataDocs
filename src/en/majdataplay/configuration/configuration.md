@@ -293,6 +293,7 @@ Older versions stored the volumes under `Audio.Volume`. In the new version, `Vol
 | `DisplayRuntimeInfo` | Boolean | `true` | **Show frame rate and version**, shows the frame rate and version in the upper right corner |
 | `Resolution` | String | `"1080x1920"` | **Resolution** <mark>Hidden</mark>, desktop only |
 | `FullScreen` | Boolean | `true` | **Force full screen** <mark>Hidden</mark>, desktop only |
+| `ExclusiveFullScreen` | Boolean | `true` | **Exclusive fullscreen** <mark>Hidden</mark>, uses exclusive fullscreen mode while fullscreen. When off, fullscreen is a borderless window. Desktop only |
 | `Topmost` | Boolean | `false` | **Always on top** <mark>Hidden</mark>, keeps the window on top. Desktop only |
 | `MainScreenTransform` | Boolean | `false` | **Custom screen aspect ratio**, customizes the scale and position of the main screen. Defaults to `true` on mobile |
 | `MainScreenScale` | Float | `1.0` | **Main screen scale**, adjusts the overall size of the main screen. Range `0.05`–`1.5`, step `0.01` |

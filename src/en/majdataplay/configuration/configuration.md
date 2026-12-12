@@ -155,7 +155,7 @@ Press button 1 in Settings to open audio calibration, then press button 4 to sta
 | Item | Type | Default value | Meaning |
 | --- | --- | --- | --- |
 | `Language` | String | `""` | **Language**. Empty by default in the source code; after the first run the program writes the current language, in the form `"zh-CN - Majdata"` |
-| `Skin` | String | `"default"` | **Note skin**, changes the note skin. If the configured skin does not exist, the program falls back to the first available skin |
+| `Skin` | String | `"default"` | **Note skin**. If the configured skin is missing at startup, the player uses the first available skin. If a skin is unavailable when you switch accounts or select it from an open menu, the current skin stays active. |
 | `BGInfo` | Enum | `"Combo"` | **Center display**, adjusts the information shown in the center of the screen |
 | `SecondaryBGInfo` | Enum | `"None"` | **Additional info display**, adjusts the information shown in the lower middle of the screen |
 | `SubScreenBGInfo` | Enum | `"Achievement"` | **Sub-screen info display**, adjusts the information shown on the sub-screen |

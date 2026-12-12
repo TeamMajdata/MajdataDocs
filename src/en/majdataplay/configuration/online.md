@@ -4,6 +4,10 @@
 Use online services to submit scores, join leaderboards, save records, and play online charts directly in the game.
 :::
 
+## Sign in
+
+For password sign-in, enter your username or email address and your password. If the server supports QR sign-in, tap `A6`, `B6` or `E7` to refresh the code. Scan the latest code. Approving an older code does not sign you in to the new session.
+
 ## Windows
 
 Open `system-settings.json` from the [configuration files](/en/majdataplay/configuration/#windows). [Visual Studio Code](https://code.visualstudio.com/) is recommended because it highlights syntax errors.

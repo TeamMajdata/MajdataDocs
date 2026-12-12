@@ -90,6 +90,12 @@ Unity's **Build** command generates an Xcode project, not an IPA file. On macOS,
 
 Replace `<Unity Editor path>` with the installation directory of the required Editor version in Unity Hub. For a development build, replace `BuildRelease` with `BuildDebug`. For other platforms, use the appropriate Unity BuildTarget name, such as `StandaloneLinux64`, `StandaloneOSX`, `Android`, or `iOS`.
 
+## Check the desktop Player
+
+- On Windows, switch from windowed to borderless fullscreen with `Topmost` enabled. Check that the window stays on top when the title screen appears. For exclusive fullscreen, keep the player in the foreground and try both a supported display resolution and `"auto"`.
+- Close the player after the startup movie displays a frame. Check that the log contains no `ArgumentNullException` from `FFmpegVideoPlayer.Close` when it releases the renderer texture.
+- Before testing `--view-mode`, check the [View scene bindings](https://github.com/TeamMajdata/MajdataPlay/issues/416). Each client connected to `ws://127.0.0.1:8083/majdata` should receive one `Heartbeat` per second. With zero offset, playback from 30 seconds at 2× should reach 34 seconds after two seconds. Pausing and resuming should keep the position continuous. A second pause while paused should return `Error`.
+
 ## Troubleshoot build problems
 
 - If types or namespaces are missing, make sure all Git submodules were initialized recursively, then wait for Unity to finish restoring packages.

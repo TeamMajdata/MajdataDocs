@@ -43,6 +43,8 @@
 
 详细迁移规则见文末的 [从旧版升级](#从旧版升级).
 
+单曲设置单独保存在 `ChartSetting.db`。如果整个文件是 `null` 或无法解析，播放器会在同一目录保留带时间戳的 `.bak` 备份。如果只有数组中的个别记录是 `null`，播放器会跳过这些记录，继续读取其他有效设置。
+
 ### settings.json —— 用户设置
 
 | 节 | 中文含义 | 内容 |
@@ -129,6 +131,8 @@
 `AudioOffset`、`JudgeOffset`、`AnswerOffset`、`TouchPanelOffset`、`SlideFadeInOffset` 与 `Debug.DisplayOffset` 的步进由 `OffsetUnit` 决定: `"Second"` 为 `0.001`, `"Frame"` 为 `0.1`. 在设置界面中这些值会按当前单位对齐; 直接编辑 JSON 时可以写入任意数值.
 :::
 
+在设置界面按 1 号键进入音频校准，按 4 号键开始。音频加载期间按下 4 号键会在加载完成后自动开始。按 5 号键可以取消等待或结束校准，返回设置界面。
+
 #### Judge 枚举取值
 
 | 项 | 取值 | 中文含义 |
@@ -151,7 +155,7 @@
 | 项 | 类型 | 默认值 | 中文含义 |
 | --- | --- | --- | --- |
 | `Language` | 字符串 | `""` | **语言**. 源码默认空; 首次运行后由程序按当前语言写入, 形如 `"zh-CN - Majdata"` |
-| `Skin` | 字符串 | `"default"` | **Note 皮肤**, 更换音符皮肤. 若配置的皮肤不存在, 程序会回退到第一个可用皮肤 |
+| `Skin` | 字符串 | `"default"` | **音符皮肤**。启动时找不到配置的皮肤，会使用第一个可用皮肤。切换账号或从已打开的设置菜单选择皮肤时，如果目标皮肤已不可用，游戏会保留当前皮肤。 |
 | `BGInfo` | 枚举 | `"Combo"` | **中央显示**, 调整屏幕中央显示的信息 |
 | `SecondaryBGInfo` | 枚举 | `"None"` | **额外信息显示**, 调整屏幕中下方显示的信息 |
 | `SubScreenBGInfo` | 枚举 | `"Achievement"` | **副屏信息显示**, 调整副屏显示的信息 |
@@ -278,7 +282,7 @@
 | 项 | 类型 | 默认值 | 中文含义 |
 | --- | --- | --- | --- |
 | `RenderQuality` | 枚举 | `"Beautiful"` | **渲染质量**, 控制全局渲染质量. 图形兼容模式开启时隐藏 |
-| `FPSLimit` | 整数 | `120` | **帧率限制**, 限制最高帧率. 最小 `-1` (`-1` 表示不限制), 步进 `1` |
+| `FPSLimit` | 整数 | `120` | **帧率限制**。设置菜单从 `30` FPS 起，每次调整 `30` FPS。在 JSON 中填 `-1` 可使用 [Unity 的平台默认值](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Application-targetFrameRate.html)。打开对应的设置菜单时，`-1` 会被调整为 `30` FPS。 |
 | `VSync` | 布尔 | `true` | **垂直同步**, 是否开启垂直同步. 移动端设置界面隐藏该项 |
 | `VulkanLowLatencyVSync` | 布尔 | `true` | **低延迟垂直同步** <mark>隐藏</mark>, 仅 Windows 生效. 移动端不写入 |
 | `VulkanLowLatencyVSyncBackend` | 枚举 | `"Timer"` | **低延迟垂直同步后端** <mark>隐藏</mark>, 仅桌面端. 移动端不写入 |
@@ -291,10 +295,10 @@
 | `SystemResolutionScaling` | 整数 | `100` | **系统分辨率缩放 (实验)**, 调整系统显示分辨率. 范围 `10`~`100`, 步进 `5`. 仅 `"Custom"` 且兼容模式关闭时显示 |
 | `RenderScale` | 整数 | `100` | **渲染精度**, 调整内部渲染分辨率. `100` 为原始分辨率; 降低可减轻 GPU 负载, 但画面和文字会变模糊, 不改变布局或判定. 范围 `10`~`200`, 步进 `5`. 不为 `100` 时会强制使用 `"Intermediate"` 输出. 仅 `"Custom"` 且兼容模式关闭时显示 |
 | `DisplayRuntimeInfo` | 布尔 | `true` | **显示帧率和版本号**, 在右上角显示帧率和版本号 |
-| `Resolution` | 字符串 | `"1080x1920"` | **分辨率** <mark>隐藏</mark>, 仅桌面端存在 |
-| `FullScreen` | 布尔 | `true` | **强制全屏** <mark>隐藏</mark>, 仅桌面端存在 |
-| `ExclusiveFullScreen` | 布尔 | `true` | **独占全屏** <mark>隐藏</mark>, 全屏时使用独占全屏模式. 关闭后全屏为无边框窗口. 仅桌面端存在 |
-| `Topmost` | 布尔 | `false` | **窗口置顶** <mark>隐藏</mark>, 保持窗口置顶. 仅桌面端存在 |
+| `Resolution` | 字符串 | `"1080x1920"` | **分辨率** <mark>隐藏</mark>。Windows 和 macOS 窗口模式可填 `宽x高`，例如 `1280x720`。填 `"auto"` 时不指定宽高。Windows 全屏时也可以指定分辨率。 |
+| `FullScreen` | 布尔 | `true` | **全屏** <mark>隐藏</mark>。在 Windows 和 macOS 上，设为 `false` 以窗口模式启动。View 模式跳过这一组分辨率和全屏设置。 |
+| `ExclusiveFullScreen` | 布尔 | `true` | **独占全屏** <mark>隐藏</mark>。Windows 上开启 `FullScreen` 后，此项为 `true` 时请求独占全屏，为 `false` 时使用无边框全屏。指定分辨率和 `"auto"` 都适用。显示器不支持所选分辨率时，实际分辨率可能不同。 |
+| `Topmost` | 布尔 | `false` | **窗口置顶** <mark>隐藏</mark>。仅 Windows 生效。播放器在启动时切换显示模式后，将游戏窗口置于普通窗口上方。 |
 | `MainScreenTransform` | 布尔 | `false` | **自定义画面比例**, 自定义主画面的缩放和位置. 移动端默认为 `true` |
 | `MainScreenScale` | 浮点 | `1.0` | **主屏缩放**, 调整主画面整体大小. 范围 `0.05`~`1.5`, 步进 `0.01` |
 | `MainScreenOffset` | 浮点 | `1.0` | **主屏位置偏移**, 微调主画面位置. 范围 `-1`~`1`, 步进 `0.01` |

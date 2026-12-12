@@ -4,6 +4,10 @@
 想传分打榜/记录? 想直接在游戏内游玩在线谱面? 看我吧!
 :::
 
+## 登录
+
+使用账号密码登录时，在用户名或邮箱输入框中填写账号，再填写密码。支持二维码登录的服务器会显示二维码。点击 `A6`、`B6` 或 `E7` 区域可以刷新，请扫描最新的二维码。旧二维码的授权结果不会用于新一轮登录。
+
 ## Windows
 
 打开[配置文件](/majdataplay/configuration/#windows)中的 `system-settings.json` (推荐使用[VSCode](https://code.visualstudio.com/), 改错了会有划线提示)

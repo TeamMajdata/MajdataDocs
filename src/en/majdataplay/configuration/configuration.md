@@ -50,7 +50,7 @@ See [Upgrading from an older version](#upgrading-from-an-older-version) at the e
 | `Game` | Game settings | Note speed, displayed information, retry / skip, random and mirror, and more |
 | `Judge` | Judgment settings | Various offsets, judgment mode and judgment text display |
 | `Display` | Display settings | Skin, center information, judgment text distances, scaling and sensor display |
-| `Volume` | Volume settings | The volume of each track |
+| `Volume` | Volume settings | The volume of each track and loudness normalization |
 | `Touch` | Touch settings | Simulated touch radius and the judgment range of areas A–E |
 
 ### Game — game settings
@@ -205,13 +205,14 @@ The step of `AudioOffset`, `JudgeOffset`, `AnswerOffset`, `TouchPanelOffset`, `S
 
 ### Volume — volume settings
 
-All items have a range of `0`–`2` with a step of `0.05`.
+All items except the Boolean `LoudnessNormalization` have a range of `0`–`2` with a step of `0.05`.
 
 | Item | Default value | Meaning |
 | --- | --- | --- |
 | `Global` | `0.3` | **Global**, adjusts the master volume |
 | `BGM` | `1.0` | **Background music**, adjusts the volume of background music outside gameplay (song select, results) |
 | `Track` | `1.0` | **Chart music**, adjusts the volume of in-game music |
+| `LoudnessNormalization` | `true` | **Loudness Normalization**, automatically adjusts the gain of chart music so that different songs sound about equally loud |
 | `Answer` | `0.8` | **Answer sound**, adjusts the volume of the answer sound and the opening metronome |
 | `Tap` | `0.3` | **Tap / Hold judgment sound**, adjusts the judgment volume of Tap / Hold |
 | `Ex` | `0.3` | **Ex judgment sound**, adjusts the judgment volume of Ex notes |
@@ -220,6 +221,13 @@ All items have a range of `0`–`2` with a step of `0.05`.
 | `Touch` | `0.3` | **Touch judgment sound**, adjusts the judgment volume of Touch / TouchHold |
 | `Hanabi` | `0.3` | **Hanabi sound effect**, adjusts the volume of the Touch firework sound effect |
 | `Voice` | `1.0` | **Xiaoxiao Lanbai**, adjusts the volume of the assistant voice |
+
+::: tip Loudness normalization
+When enabled, the game measures the integrated loudness (ITU-R BS.1770) of a chart's music as it loads and adjusts the playback gain toward a target of `-10 LUFS`. Audio files are not modified. The gain never raises the peak above full scale, so some quiet, dynamic songs may stay slightly below the target. When disabled, music is only peak-normalized.
+
+- The `Track` volume and the per-chart **Music Volume Offset** (`TrackVolumeOffset`) still apply on top of it. If you used that offset to compensate for a loud or quiet song, you may need to reset it after enabling this setting.
+- It only works with the BASS audio backends (`Wasapi`, `Asio`, `BassSimple`), not with the `Unity` backend. Streamed previews of online charts that have not been downloaded, sound effects, answer sounds and voices are not affected.
+:::
 
 ::: tip
 Older versions stored the volumes under `Audio.Volume`. In the new version, `Volume` is a top-level category; old values are migrated automatically at startup. The volume menu in the setting UI also corresponds to this category.

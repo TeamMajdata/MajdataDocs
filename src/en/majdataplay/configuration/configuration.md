@@ -43,6 +43,8 @@ Both files are located in the same directory described in [Configuration file](/
 
 See [Upgrading from an older version](#upgrading-from-an-older-version) at the end of this page for the full migration rules.
 
+Per-chart settings are stored separately in `ChartSetting.db`. If the entire file is `null` or cannot be parsed, the player keeps a timestamped `.bak` copy in the same directory. If individual entries in the array are `null`, the player skips them and loads the other valid settings.
+
 ### settings.json — user settings
 
 | Section | Meaning | Contents |
@@ -129,6 +131,8 @@ See [Upgrading from an older version](#upgrading-from-an-older-version) at the e
 The step of `AudioOffset`, `JudgeOffset`, `AnswerOffset`, `TouchPanelOffset`, `SlideFadeInOffset` and `Debug.DisplayOffset` follows `OffsetUnit`: `0.001` for `"Second"` and `0.1` for `"Frame"`. The setting UI aligns these values to the current unit; when you edit JSON directly, you may write any value.
 :::
 
+Press button 1 in Settings to open audio calibration, then press button 4 to start. If the audio is still loading, calibration starts when it is ready. Press button 5 to cancel a pending start or end calibration and return to Settings.
+
 #### Judge enum values
 
 | Item | Value | Meaning |
@@ -151,7 +155,7 @@ The step of `AudioOffset`, `JudgeOffset`, `AnswerOffset`, `TouchPanelOffset`, `S
 | Item | Type | Default value | Meaning |
 | --- | --- | --- | --- |
 | `Language` | String | `""` | **Language**. Empty by default in the source code; after the first run the program writes the current language, in the form `"zh-CN - Majdata"` |
-| `Skin` | String | `"default"` | **Note skin**, changes the note skin. If the configured skin does not exist, the program falls back to the first available skin |
+| `Skin` | String | `"default"` | **Note skin**. If the configured skin is missing at startup, the player uses the first available skin. If a skin is unavailable when you switch accounts or select it from an open menu, the current skin stays active. |
 | `BGInfo` | Enum | `"Combo"` | **Center display**, adjusts the information shown in the center of the screen |
 | `SecondaryBGInfo` | Enum | `"None"` | **Additional info display**, adjusts the information shown in the lower middle of the screen |
 | `SubScreenBGInfo` | Enum | `"Achievement"` | **Sub-screen info display**, adjusts the information shown on the sub-screen |
@@ -286,7 +290,7 @@ Older versions stored the volumes under `Audio.Volume`. In the new version, `Vol
 | Item | Type | Default value | Meaning |
 | --- | --- | --- | --- |
 | `RenderQuality` | Enum | `"Beautiful"` | **Render quality**, controls the global rendering quality. Hidden while compatibility mode is on |
-| `FPSLimit` | Integer | `120` | **Frame rate limit**, limits the maximum frame rate. Minimum `-1` (`-1` means unlimited), step `1` |
+| `FPSLimit` | Integer | `120` | **Frame rate limit**. The menu starts at `30` FPS and uses increments of `30` FPS. Use `-1` in JSON for [Unity’s platform default](https://docs.unity3d.com/6000.3/Documentation/ScriptReference/Application-targetFrameRate.html). Opening the corresponding settings menu adjusts `-1` to `30` FPS. |
 | `VSync` | Boolean | `true` | **Vertical sync**, whether to enable vertical sync. Hidden in the setting UI on mobile |
 | `VulkanLowLatencyVSync` | Boolean | `true` | **Low-latency vertical sync** <mark>Hidden</mark>, only takes effect on Windows. Not written on mobile |
 | `VulkanLowLatencyVSyncBackend` | Enum | `"Timer"` | **Low-latency vertical sync backend** <mark>Hidden</mark>, desktop only. Not written on mobile |
@@ -299,10 +303,10 @@ Older versions stored the volumes under `Audio.Volume`. In the new version, `Vol
 | `SystemResolutionScaling` | Integer | `100` | **System resolution scaling (experimental)**, adjusts the system display resolution. Range `10`–`100`, step `5`. Shown only for `"Custom"` with compatibility mode off |
 | `RenderScale` | Integer | `100` | **Render scale**, adjusts the internal render resolution. `100` is the native resolution; lowering it reduces GPU load, but the image and text become blurry. It does not change the layout or judgment. Range `10`–`200`, step `5`. Any value other than `100` forces `"Intermediate"` output. Shown only for `"Custom"` with compatibility mode off |
 | `DisplayRuntimeInfo` | Boolean | `true` | **Show frame rate and version**, shows the frame rate and version in the upper right corner |
-| `Resolution` | String | `"1080x1920"` | **Resolution** <mark>Hidden</mark>, desktop only |
-| `FullScreen` | Boolean | `true` | **Force full screen** <mark>Hidden</mark>, desktop only |
-| `ExclusiveFullScreen` | Boolean | `true` | **Exclusive fullscreen** <mark>Hidden</mark>, uses exclusive fullscreen mode while fullscreen. When off, fullscreen is a borderless window. Desktop only |
-| `Topmost` | Boolean | `false` | **Always on top** <mark>Hidden</mark>, keeps the window on top. Desktop only |
+| `Resolution` | String | `"1080x1920"` | **Resolution** <mark>Hidden</mark>. For a window on Windows or macOS, enter `widthxheight`, such as `1280x720`. Use `"auto"` to leave the size unspecified. Windows also accepts an explicit resolution in fullscreen. |
+| `FullScreen` | Boolean | `true` | **Fullscreen** <mark>Hidden</mark>. Set to `false` to start in a window on Windows or macOS. View mode skips the saved resolution and fullscreen settings. |
+| `ExclusiveFullScreen` | Boolean | `true` | **Exclusive fullscreen** <mark>Hidden</mark>. With `FullScreen` enabled on Windows, `true` requests exclusive fullscreen and `false` uses borderless fullscreen. This applies to explicit resolutions and `"auto"`. The actual resolution may differ if the display does not support the requested size. |
+| `Topmost` | Boolean | `false` | **Always on top** <mark>Hidden</mark>. Windows only. After switching display modes at startup, the player places the game window above ordinary windows. |
 | `MainScreenTransform` | Boolean | `false` | **Custom screen aspect ratio**, customizes the scale and position of the main screen. Defaults to `true` on mobile |
 | `MainScreenScale` | Float | `1.0` | **Main screen scale**, adjusts the overall size of the main screen. Range `0.05`–`1.5`, step `0.01` |
 | `MainScreenOffset` | Float | `1.0` | **Main screen position offset**, fine-tunes the position of the main screen. Range `-1`–`1`, step `0.01` |

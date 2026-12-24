@@ -90,6 +90,12 @@ Unity 的 **Build** 操作会生成 Xcode 工程，不会直接生成 IPA。在 
 
 将 `<Unity Editor 路径>` 替换为 Unity Hub 中该 Editor 版本的安装目录。需要 Development Build 时，将 `BuildRelease` 替换为 `BuildDebug`。其他平台使用 Unity 的 BuildTarget 名称，例如 `StandaloneLinux64`、`StandaloneOSX`、`Android` 或 `iOS`。
 
+## 验证桌面播放器
+
+- 在 Windows 上，从窗口模式切到无边框全屏并启用 `Topmost`。进入标题界面后确认窗口仍然置顶。启用独占全屏时，保持播放器在前台，分别测试显示器支持的分辨率和 `"auto"`。
+- 让启动视频显示画面后关闭播放器。检查日志，确认 `FFmpegVideoPlayer.Close` 没有在释放渲染器纹理时抛出 `ArgumentNullException`。
+- 测试 `--view-mode` 前先检查 [View 场景的对象绑定](https://github.com/TeamMajdata/MajdataPlay/issues/416)。连接 `ws://127.0.0.1:8083/majdata` 后，每个客户端每秒应收到一次 `Heartbeat`。以 2 倍速从第 30 秒开始播放、偏移为零时，经过 2 秒应到达第 34 秒。暂停再恢复时位置应连续，重复暂停应返回 `Error`。
+
 ## 排查编译问题
 
 - 出现类型或命名空间缺失时，先确认 Git 子模块已递归初始化，再等待 Unity 完成包恢复。

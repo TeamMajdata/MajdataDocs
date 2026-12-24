@@ -90,6 +90,12 @@ Unity の **Build** は Xcode プロジェクトを生成し、IPA ファイル�
 
 `<Unity Editor path>` は、Unity Hub で該当する Editor バージョンのインストールディレクトリに置き換えてください。Development Build が必要な場合は、`BuildRelease` を `BuildDebug` に置き換えます。他のプラットフォームでは、`StandaloneLinux64`、`StandaloneOSX`、`Android`、`iOS` など、対応する Unity の BuildTarget 名を使用します。
 
+## デスクトップ版の動作確認
+
+- Windows で `Topmost` を有効にしてウィンドウモードからボーダーレス全画面に切り替え、タイトル画面でも最前面に表示されることを確認します。排他フルスクリーンではプレイヤーを前面に置き、ディスプレイが対応する解像度と `"auto"` の両方を試します。
+- 起動時の動画が表示されてからプレイヤーを閉じます。レンダラーのテクスチャを解放するときに `FFmpegVideoPlayer.Close` で `ArgumentNullException` が発生していないことをログで確認します。
+- `--view-mode` のテスト前に [View シーンの参照設定](https://github.com/TeamMajdata/MajdataPlay/issues/416) を確認します。`ws://127.0.0.1:8083/majdata` に接続した各クライアントには、毎秒 1 回ずつ `Heartbeat` が届きます。オフセットが 0 の場合、30 秒の位置から 2 倍速で再生すると、2 秒後に 34 秒の位置に到達します。一時停止して再開しても再生位置は飛ばず、一時停止中に再度一時停止を要求すると `Error` が返ります。
+
 ## ビルドの問題のトラブルシューティング
 
 - 型や名前空間が見つからない場合は、すべての Git サブモジュールが再帰的に初期化されていることを確認し、Unity がパッケージの復元を完了するまで待ってください。

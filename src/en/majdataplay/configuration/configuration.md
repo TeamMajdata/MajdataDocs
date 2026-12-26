@@ -281,6 +281,8 @@ Older versions stored the volumes under `Audio.Volume`. In the new version, `Vol
 
 ### Rendering — rendering settings
 
+On Android and iOS, when neither settings file exists at first launch, MajdataPlay sets the main screen scale to `0.9` and calculates the offset for the screen size, aiming for a gap of 45 canvas units between the two displays. The offset stays within the range listed below. For example, a 20:9 screen with default secondary display settings has a gap of about 81 canvas units. The defaults in the table apply if the screen size is unavailable at first launch. Upgrading or migrating existing settings preserves the layout.
+
 `Rendering` offers five quality presets. `"EnergySaving"`, `"Performance"`, `"Beautiful"` and `"Refined"` write a fixed set of parameters; only `"Custom"` shows and allows changing the anti-aliasing, texture quality, UI style, output mode and render scale below. Switching back to a named preset overwrites those custom parameters.
 
 | Item | Type | Default value | Meaning |

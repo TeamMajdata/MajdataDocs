@@ -69,10 +69,10 @@ These formats play on every system:
 | MP3 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Vorbis | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Opus | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| AAC | 🔷 | ✅ | 🔷 | ✅ | 🔷 | ✅ |
+| AAC | ✅ | ✅ | 🔷 | ✅ | 🔷 | ✅ |
 | WAV (PCM) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-- On Windows, AAC uses the included decoder when the system decoder is unavailable.
+- On Windows, AAC uses the system decoder when the included decoder is unavailable.
 - Opus and AAC are not supported when the [audio backend](/en/majdataplay/configuration/configuration#audio-—-audio-settings) is set to `Unity`.
 
 ### Video decoding

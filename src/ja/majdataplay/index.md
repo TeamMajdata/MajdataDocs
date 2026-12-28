@@ -69,10 +69,10 @@ OpenHarmony 版はまだリリースされていません。[Tuanjie エンジ�
 | MP3 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Vorbis | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Opus | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| AAC | 🔷 | ✅ | 🔷 | ✅ | 🔷 | ✅ |
+| AAC | ✅ | ✅ | 🔷 | ✅ | 🔷 | ✅ |
 | WAV (PCM) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-- Windows でシステムのデコーダーを利用できない場合、AAC は内蔵のデコーダーで再生します。
+- Windows で内蔵のデコーダーを利用できない場合、AAC はシステムのデコーダーで再生します。
 - [オーディオバックエンド](/ja/majdataplay/configuration/configuration#audio-%E2%80%94-%E3%82%AA%E3%83%BC%E3%83%86%E3%82%99%E3%82%A3%E3%82%AA%E8%A8%AD%E5%AE%9A)を `Unity` に設定した場合、Opus と AAC には対応しません。
 
 ### 動画のデコード対応

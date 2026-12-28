@@ -69,10 +69,10 @@
 | MP3 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Vorbis | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 | Opus | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
-| AAC | 🔷 | ✅ | 🔷 | ✅ | 🔷 | ✅ |
+| AAC | ✅ | ✅ | 🔷 | ✅ | 🔷 | ✅ |
 | WAV (PCM) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
 
-- Windows 的系统解码器不可用时，AAC 改用自带的解码器。
+- Windows 自带的 AAC 解码器不可用时，改用系统解码器。
 - [音频后端](/majdataplay/configuration/configuration#audio-——-音频设定)设为 `Unity` 时，不支持 Opus 和 AAC。
 
 ### 视频解码能力

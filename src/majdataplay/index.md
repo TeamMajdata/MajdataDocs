@@ -94,16 +94,43 @@
 - 可在[解码设定](/majdataplay/configuration/configuration#decoding-——-解码设定)中改为软件解码。
 - 其他可软件解码的格式见[完整列表](https://github.com/TeamMajdata/MajFFmpeg/blob/65cb9f16285460d0f34eedef246c8223f76563ff/Tools~/FFmpeg/CODEC-SUPPORT.md)。
 
-### 录制硬件编码
+### 音频编码能力
 
-| 系统 | 编码器 |
-| --- | --- |
-| Windows | NVENC、AMF、QSV |
-| Linux | NVENC、VAAPI、QSV |
-| macOS | VideoToolbox (H.264) |
-| Android | MediaCodec，需要 Android 10 及以上，不支持软件编码 |
-| iOS | VideoToolbox (H.264、HEVC) |
-| OpenHarmony | OHCodec (H.264、HEVC) |
+FFmpeg 录制的音轨固定为 AAC，所有系统均使用游戏自带的 `aac` 软件编码器，立体声码率为 320 kbps。
+
+### 视频编码能力
+
+以下为 FFmpeg 录制可用的编码格式，可在[编码设定](/majdataplay/configuration/configuration#encoding-——-编码设定)中选择。
+
+✅ 支持硬件编码　⚠️ 硬件编码未充分测试　🔵 仅软件编码　❌ 不支持
+
+| 编码格式 | Windows | Linux | macOS | Android | iOS | OpenHarmony |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| H.264 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| H.265 (HEVC) | ✅ | ✅ | 🔵 | ✅ | ✅ | ⚠️ |
+| VP9 | ✅ | ✅ | 🔵 | ✅ | 🔵 | 🔵 |
+| AV1 | ✅ | ✅ | 🔵 | ✅ | 🔵 | 🔵 |
+| MPEG-4 Part 2 | 🔵 | 🔵 | 🔵 | ❌ | 🔵 | 🔵 |
+
+硬件编码器：
+
+| 系统 | 编码器 | 编码格式 |
+| --- | --- | --- |
+| Windows | NVENC | H.264、H.265、AV1 |
+| Windows | AMF | H.264、H.265、AV1 |
+| Windows | QSV | H.264、H.265、VP9、AV1 |
+| Linux | NVENC | H.264、H.265、AV1 |
+| Linux | VAAPI | H.264、H.265、VP9、AV1 |
+| Linux | QSV | H.264、H.265、VP9、AV1 |
+| macOS | VideoToolbox | H.264 |
+| Android | MediaCodec | H.264、H.265、VP9、AV1 |
+| iOS | VideoToolbox | H.264、H.265 |
+| OpenHarmony | OHCodec | H.264、H.265 |
+
+软件编码器：`libx264` (H.264)、`libx265` (H.265)、`libvpx-vp9` (VP9)、`libaom-av1` (AV1)、`mpeg4` (MPEG-4 Part 2)
+
+- 能否硬件编码还取决于显卡、驱动和系统版本，不可用时自动改用软件编码。
+- Android 仅支持硬件编码，需要 Android 10 及以上。
 
 ## 隐私政策
 

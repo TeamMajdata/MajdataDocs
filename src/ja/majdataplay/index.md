@@ -94,16 +94,43 @@ OpenHarmony 版はまだリリースされていません。[Tuanjie エンジ�
 - [デコード設定](/ja/majdataplay/configuration/configuration#decoding-%E2%80%94-%E3%83%86%E3%82%99%E3%82%B3%E3%83%BC%E3%83%88%E3%82%99%E8%A8%AD%E5%AE%9A)でソフトウェアデコードに変更できます。
 - ソフトウェアデコードできるその他の形式は[全一覧](https://github.com/TeamMajdata/MajFFmpeg/blob/65cb9f16285460d0f34eedef246c8223f76563ff/Tools~/FFmpeg/CODEC-SUPPORT.md)（中国語）を参照してください。
 
-### 録画のハードウェアエンコード
+### 音声のエンコード対応
 
-| OS | エンコーダー |
-| --- | --- |
-| Windows | NVENC、AMF、QSV |
-| Linux | NVENC、VAAPI、QSV |
-| macOS | VideoToolbox (H.264) |
-| Android | MediaCodec。Android 10 以降が必要、ソフトウェアエンコード非対応 |
-| iOS | VideoToolbox (H.264、HEVC) |
-| OpenHarmony | OHCodec (H.264、HEVC) |
+FFmpeg 録画の音声は常に AAC です。すべての OS でゲーム内蔵の `aac` ソフトウェアエンコーダーを使用し、ステレオのビットレートは 320 kbps です。
+
+### 動画のエンコード対応
+
+FFmpeg 録画では次のコーデックを使用できます。[エンコード設定](/ja/majdataplay/configuration/configuration#encoding-settings)で選択してください。
+
+✅ ハードウェアエンコード対応　⚠️ ハードウェアエンコードは十分にテストされていない　🔵 ソフトウェアエンコードのみ　❌ 非対応
+
+| コーデック | Windows | Linux | macOS | Android | iOS | OpenHarmony |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| H.264 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| H.265 (HEVC) | ✅ | ✅ | 🔵 | ✅ | ✅ | ⚠️ |
+| VP9 | ✅ | ✅ | 🔵 | ✅ | 🔵 | 🔵 |
+| AV1 | ✅ | ✅ | 🔵 | ✅ | 🔵 | 🔵 |
+| MPEG-4 Part 2 | 🔵 | 🔵 | 🔵 | ❌ | 🔵 | 🔵 |
+
+ハードウェアエンコーダー：
+
+| OS | エンコーダー | コーデック |
+| --- | --- | --- |
+| Windows | NVENC | H.264、H.265、AV1 |
+| Windows | AMF | H.264、H.265、AV1 |
+| Windows | QSV | H.264、H.265、VP9、AV1 |
+| Linux | NVENC | H.264、H.265、AV1 |
+| Linux | VAAPI | H.264、H.265、VP9、AV1 |
+| Linux | QSV | H.264、H.265、VP9、AV1 |
+| macOS | VideoToolbox | H.264 |
+| Android | MediaCodec | H.264、H.265、VP9、AV1 |
+| iOS | VideoToolbox | H.264、H.265 |
+| OpenHarmony | OHCodec | H.264、H.265 |
+
+ソフトウェアエンコーダー：`libx264` (H.264)、`libx265` (H.265)、`libvpx-vp9` (VP9)、`libaom-av1` (AV1)、`mpeg4` (MPEG-4 Part 2)
+
+- ハードウェアエンコードの可否は GPU、ドライバー、OS のバージョンにも依存します。利用できない場合は自動的にソフトウェアエンコードに切り替わります。
+- Android はハードウェアエンコードのみに対応し、Android 10 以降が必要です。
 
 ## プライバシーポリシー
 

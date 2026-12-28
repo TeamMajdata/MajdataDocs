@@ -94,16 +94,43 @@ These formats play on every system:
 - You can switch to software decoding in the [decoding settings](/en/majdataplay/configuration/configuration#decoding-—-decoding-settings).
 - For other formats that can be decoded in software, see the [full list](https://github.com/TeamMajdata/MajFFmpeg/blob/65cb9f16285460d0f34eedef246c8223f76563ff/Tools~/FFmpeg/CODEC-SUPPORT.md) (in Chinese).
 
-### Hardware encoding for recording
+### Audio encoding
 
-| System | Encoder |
-| --- | --- |
-| Windows | NVENC, AMF, QSV |
-| Linux | NVENC, VAAPI, QSV |
-| macOS | VideoToolbox (H.264) |
-| Android | MediaCodec; requires Android 10 or later, no software encoding |
-| iOS | VideoToolbox (H.264, HEVC) |
-| OpenHarmony | OHCodec (H.264, HEVC) |
+FFmpeg recordings always use AAC audio. Every system uses the `aac` software encoder included with the game, at 320 kbps for stereo.
+
+### Video encoding
+
+These codecs are available for FFmpeg recording. Choose one in the [encoding settings](/en/majdataplay/configuration/configuration#encoding-—-encoding-settings).
+
+✅ Hardware encoding　⚠️ Hardware encoding not fully tested　🔵 Software encoding only　❌ Not supported
+
+| Codec | Windows | Linux | macOS | Android | iOS | OpenHarmony |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| H.264 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| H.265 (HEVC) | ✅ | ✅ | 🔵 | ✅ | ✅ | ⚠️ |
+| VP9 | ✅ | ✅ | 🔵 | ✅ | 🔵 | 🔵 |
+| AV1 | ✅ | ✅ | 🔵 | ✅ | 🔵 | 🔵 |
+| MPEG-4 Part 2 | 🔵 | 🔵 | 🔵 | ❌ | 🔵 | 🔵 |
+
+Hardware encoders:
+
+| System | Encoder | Codecs |
+| --- | --- | --- |
+| Windows | NVENC | H.264, H.265, AV1 |
+| Windows | AMF | H.264, H.265, AV1 |
+| Windows | QSV | H.264, H.265, VP9, AV1 |
+| Linux | NVENC | H.264, H.265, AV1 |
+| Linux | VAAPI | H.264, H.265, VP9, AV1 |
+| Linux | QSV | H.264, H.265, VP9, AV1 |
+| macOS | VideoToolbox | H.264 |
+| Android | MediaCodec | H.264, H.265, VP9, AV1 |
+| iOS | VideoToolbox | H.264, H.265 |
+| OpenHarmony | OHCodec | H.264, H.265 |
+
+Software encoders: `libx264` (H.264), `libx265` (H.265), `libvpx-vp9` (VP9), `libaom-av1` (AV1), `mpeg4` (MPEG-4 Part 2)
+
+- Hardware encoding also depends on the GPU, driver and system version. When it is unavailable, the game switches to software encoding automatically.
+- Android supports hardware encoding only and requires Android 10 or later.
 
 ## Privacy policy
 

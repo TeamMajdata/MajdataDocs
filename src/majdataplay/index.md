@@ -11,6 +11,100 @@
 
 <a href="https://github.com/LingFeng-bbben/MajdataPlay"><img class="repo-card" src="/assets/repo-cards/majdataplay.png" alt="Readme Card" width="360" loading="lazy"></a>
 
+## 系统支持
+
+| 系统 | 状态 | 最低版本 | 架构 |
+| --- | --- | --- | --- |
+| [Windows](/majdataplay/install#windows) | 支持 | — | x64 |
+| [Linux](/majdataplay/install#linux) | 部分支持 | — | x64 |
+| [macOS](/majdataplay/install#macos) | 支持 | macOS 12 | ARM64 |
+| [Android](/majdataplay/install#android) | 支持 | Android 7.1 | ARM64、ARMv7 |
+| [iOS](/majdataplay/install#ios) | 支持 | iOS 15 | ARM64 |
+| [开源鸿蒙 (OpenHarmony)](https://github.com/TeamMajdata/MajdataPlay/tree/platform/OpenHarmony) | 开发中 | 5.0.1 (API 13) | ARM64 |
+
+开源鸿蒙版暂无发布构建，需要[使用团结引擎自行编译](https://github.com/TeamMajdata/MajdataPlay/blob/platform/OpenHarmony/Doc/Tuanjie_guide.md)。
+
+### 功能支持
+
+✅ 支持　⚠️ 有限制或未充分测试　❌ 不支持
+
+| 功能 | Windows | Linux | macOS | Android | iOS | OpenHarmony |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| 本地谱面 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| [联网](/majdataplay/configuration/online) | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ |
+| 打开 `.zip` / `.adx` 导入谱面 | ❌ | ❌ | ❌ | ✅ | ✅ | ❌ |
+| 小小蓝白 Live2D | ✅ | ✅ | ✅ | ⚠️ | ✅ | ⚠️ |
+| 触摸屏 | ✅ | ❌ | ❌ | ✅ | ✅ | ✅ |
+| 鼠标 | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
+| 键盘 | ✅ | ✅ | ✅ | ✅ | ✅ | ❌ |
+| 手柄 | ❌ | ❌ | ❌ | ✅ | ✅ | ⚠️ |
+| 串口触摸屏 / LED、HID 按键圈 | ✅ | ⚠️ | ⚠️ | ❌ | ❌ | ❌ |
+| Dao 台 | ✅ | ⚠️ | ✅ | ❌ | ❌ | ❌ |
+| Nov 台触摸屏、NPro 台 | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| [外部 IO 管理器](/majdataplay/development/external-io-manager) | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| WASAPI / ASIO | ✅ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| FFmpeg [录制](/majdataplay/feature/record) | ✅ | ✅ | ✅ | ⚠️ | ✅ | ✅ |
+| OBS 录制 | ✅ | ✅ | ✅ | ❌ | ❌ | ❌ |
+| 全屏、分辨率设置 | ✅ | ❌ | ⚠️ | — | — | — |
+| 独占全屏、窗口置顶 | ✅ | ❌ | ❌ | — | — | — |
+
+- Linux 需要配置[设备权限](/majdataplay/configuration/external_device#linux-权限)；Linux 和 macOS 可能需要手动指定[串口](/majdataplay/configuration/external_device#串口)。
+- macOS 的分辨率设置仅在窗口模式下生效。
+- 32 位 Android 不显示 Live2D。
+- 开源鸿蒙使用 OHAudio 输出音频，代理设置不生效。
+
+### 音视频格式
+
+以下格式在所有系统上均可播放：
+
+- 音频：`.mp3`、`.ogg` (Vorbis)、`.opus`、`.aac`、`.wav`
+- 视频：`.mp4`、`.webm`、`.mkv`、`.mov`
+
+### 音频解码能力
+
+✅ 使用游戏自带的解码器　🔷 使用系统解码器
+
+| 编码格式 | Windows | Linux | macOS | Android | iOS | OpenHarmony |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| MP3 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Vorbis | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Opus | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| AAC | 🔷 | ✅ | 🔷 | ✅ | 🔷 | ✅ |
+| WAV (PCM) | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+
+- Windows 的系统解码器不可用时，AAC 改用自带的解码器。
+- [音频后端](/majdataplay/configuration/configuration#audio-——-音频设定)设为 `Unity` 时，不支持 Opus 和 AAC。
+
+### 视频解码能力
+
+✅ 支持硬件解码　⚠️ 硬件解码未充分测试，可软件解码　🔵 不支持硬件解码，仅软件解码
+
+| 编码格式 | Windows | Linux | macOS | Android | iOS | OpenHarmony |
+| --- | :---: | :---: | :---: | :---: | :---: | :---: |
+| H.264 | ✅ | ✅ | ✅ | ✅ | ✅ | ✅ |
+| H.265 (HEVC) | ✅ | ✅ | ✅ | ✅ | ✅ | ⚠️ |
+| VP9 | ✅ | ✅ | ✅ | ✅ | ⚠️ | 🔵 |
+| AV1 | ✅ | ✅ | ✅ | ✅ | ✅ | 🔵 |
+| VP8 | 🔵 | ✅ | 🔵 | ✅ | 🔵 | 🔵 |
+| MPEG-4 Part 2 | 🔵 | ✅ | ✅ | ✅ | ✅ | 🔵 |
+| MPEG-2 | ✅ | ✅ | ✅ | ✅ | ✅ | 🔵 |
+| H.266 (VVC) | 🔵 | 🔵 | 🔵 | 🔵 | 🔵 | 🔵 |
+
+- 能否硬件解码还取决于显卡、驱动和系统版本，不可用时自动改用软件解码。
+- 可在[解码设定](/majdataplay/configuration/configuration#decoding-——-解码设定)中改为软件解码。
+- 其他可软件解码的格式见[完整列表](https://github.com/TeamMajdata/MajFFmpeg/blob/65cb9f16285460d0f34eedef246c8223f76563ff/Tools~/FFmpeg/CODEC-SUPPORT.md)。
+
+### 录制硬件编码
+
+| 系统 | 编码器 |
+| --- | --- |
+| Windows | NVENC、AMF、QSV |
+| Linux | NVENC、VAAPI、QSV |
+| macOS | VideoToolbox (H.264) |
+| Android | MediaCodec，需要 Android 10 及以上，不支持软件编码 |
+| iOS | VideoToolbox (H.264、HEVC) |
+| OpenHarmony | OHCodec (H.264、HEVC) |
+
 ## 隐私政策
 
 [隐私政策](/majdataplay/privacy_policy)

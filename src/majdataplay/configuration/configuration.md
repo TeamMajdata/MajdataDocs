@@ -296,13 +296,13 @@
 | `UIBackdropStyle` | 枚举 | `"GaussianBlur"` | **渲染风格**, 选择精致画质的渲染效果. 仅 `"Refined"` 时显示 |
 | `OutputMode` | 枚举 | `"Direct"` | **图形输出模式**, 选择画面输出方式. 黑屏时可尝试兼容输出. 仅 `"Custom"` 且兼容模式关闭时显示 |
 | `CompatibilityMode` | 布尔 | `false` | **图形兼容模式**, 出现黑屏、卡顿等问题时可以开启 |
-| `SystemResolutionScaling` | 整数 | `100` | **系统分辨率缩放 (实验)**, 调整系统显示分辨率. 范围 `10`~`100`, 步进 `5`. 仅 `"Custom"` 且兼容模式关闭时显示 |
+| `SystemResolutionScaling` | 整数 | `100` | **系统分辨率缩放 (实验)**, 调整系统显示分辨率, 仅 Android 生效. 范围 `10`~`100`, 步进 `5`. 仅 `"Custom"` 且兼容模式关闭时显示 |
 | `RenderScale` | 整数 | `100` | **渲染精度**, 调整内部渲染分辨率. `100` 为原始分辨率; 降低可减轻 GPU 负载, 但画面和文字会变模糊, 不改变布局或判定. 范围 `10`~`200`, 步进 `5`. 不为 `100` 时会强制使用 `"Intermediate"` 输出. 仅 `"Custom"` 且兼容模式关闭时显示 |
 | `DisplayRuntimeInfo` | 布尔 | `true` | **显示帧率和版本号**, 在右上角显示帧率和版本号 |
 | `Resolution` | 字符串 | `"1080x1920"` | **分辨率** <mark>隐藏</mark>, 仅桌面端存在 |
-| `FullScreen` | 布尔 | `true` | **强制全屏** <mark>隐藏</mark>, 仅桌面端存在 |
-| `ExclusiveFullScreen` | 布尔 | `true` | **独占全屏** <mark>隐藏</mark>, 全屏时使用独占全屏模式. 关闭后全屏为无边框窗口. 仅桌面端存在 |
-| `Topmost` | 布尔 | `false` | **窗口置顶** <mark>隐藏</mark>, 保持窗口置顶. 仅桌面端存在 |
+| `FullScreen` | 布尔 | `true` | **强制全屏** <mark>隐藏</mark>, 仅桌面端存在, 在 Linux 上不生效 |
+| `ExclusiveFullScreen` | 布尔 | `true` | **独占全屏** <mark>隐藏</mark>, 全屏时使用独占全屏模式. 关闭后全屏为无边框窗口. 仅桌面端存在, 仅 Windows 生效 |
+| `Topmost` | 布尔 | `false` | **窗口置顶** <mark>隐藏</mark>, 保持窗口置顶. 仅桌面端存在, 仅 Windows 生效 |
 | `MainScreenTransform` | 布尔 | `false` | **自定义画面比例**, 自定义主画面的缩放和位置. 移动端默认为 `true` |
 | `MainScreenScale` | 浮点 | `1.0` | **主屏缩放**, 调整主画面整体大小. 范围 `0.05`~`1.5`, 步进 `0.01` |
 | `MainScreenOffset` | 浮点 | `1.0` | **主屏位置偏移**, 微调主画面位置. 范围 `-1`~`1`, 步进 `0.01` |

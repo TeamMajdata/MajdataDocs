@@ -296,13 +296,13 @@ Older versions stored the volumes under `Audio.Volume`. In the new version, `Vol
 | `UIBackdropStyle` | Enum | `"GaussianBlur"` | **Backdrop style**, selects the effect used by the Refined quality. Shown only for `"Refined"` |
 | `OutputMode` | Enum | `"Direct"` | **Graphics output mode**, selects how the picture is output. Try compatibility output when the screen is black. Shown only for `"Custom"` with compatibility mode off |
 | `CompatibilityMode` | Boolean | `false` | **Graphics compatibility mode**, enable this when the screen is black or stuttering |
-| `SystemResolutionScaling` | Integer | `100` | **System resolution scaling (experimental)**, adjusts the system display resolution. Range `10`–`100`, step `5`. Shown only for `"Custom"` with compatibility mode off |
+| `SystemResolutionScaling` | Integer | `100` | **System resolution scaling (experimental)**, adjusts the system display resolution. Only takes effect on Android. Range `10`–`100`, step `5`. Shown only for `"Custom"` with compatibility mode off |
 | `RenderScale` | Integer | `100` | **Render scale**, adjusts the internal render resolution. `100` is the native resolution; lowering it reduces GPU load, but the image and text become blurry. It does not change the layout or judgment. Range `10`–`200`, step `5`. Any value other than `100` forces `"Intermediate"` output. Shown only for `"Custom"` with compatibility mode off |
 | `DisplayRuntimeInfo` | Boolean | `true` | **Show frame rate and version**, shows the frame rate and version in the upper right corner |
 | `Resolution` | String | `"1080x1920"` | **Resolution** <mark>Hidden</mark>, desktop only |
-| `FullScreen` | Boolean | `true` | **Force full screen** <mark>Hidden</mark>, desktop only |
-| `ExclusiveFullScreen` | Boolean | `true` | **Exclusive fullscreen** <mark>Hidden</mark>, uses exclusive fullscreen mode while fullscreen. When off, fullscreen is a borderless window. Desktop only |
-| `Topmost` | Boolean | `false` | **Always on top** <mark>Hidden</mark>, keeps the window on top. Desktop only |
+| `FullScreen` | Boolean | `true` | **Force full screen** <mark>Hidden</mark>, desktop only. Has no effect on Linux |
+| `ExclusiveFullScreen` | Boolean | `true` | **Exclusive fullscreen** <mark>Hidden</mark>, uses exclusive fullscreen mode while fullscreen. When off, fullscreen is a borderless window. Desktop only, and only takes effect on Windows |
+| `Topmost` | Boolean | `false` | **Always on top** <mark>Hidden</mark>, keeps the window on top. Desktop only, and only takes effect on Windows |
 | `MainScreenTransform` | Boolean | `false` | **Custom screen aspect ratio**, customizes the scale and position of the main screen. Defaults to `true` on mobile |
 | `MainScreenScale` | Float | `1.0` | **Main screen scale**, adjusts the overall size of the main screen. Range `0.05`–`1.5`, step `0.01` |
 | `MainScreenOffset` | Float | `1.0` | **Main screen position offset**, fine-tunes the position of the main screen. Range `-1`–`1`, step `0.01` |

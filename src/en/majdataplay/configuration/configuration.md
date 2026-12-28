@@ -110,6 +110,7 @@ See [Upgrading from an older version](#upgrading-from-an-older-version) at the e
 | `AnswerOffset` | Float | `0.0` | **Answer sound offset**, adjusts when the answer sound plays (does not affect judgment). Decrease the value to play it earlier, increase it to play it later. Do not change this unless you are sure |
 | `TouchPanelOffset` | Float | `0.0` | **Inner screen input offset**, compensates for touch input latency. If you get mostly Fast, decrease the value; if you get mostly Late, increase it |
 | `EnableJudgeTimingGauge` | Boolean | `false` | **Show judgment timing indicator**, shows the real-time judgment offset and the average judgment position |
+| `AutoAdjustAudioOffset` | Boolean | `true` | **Auto adjust audio offset**, measures the chart offset when a song loads, stores it in the chart settings and reuses it afterwards. Unreliable measurements are not applied |
 | `OffsetUnit` | Enum | `"Frame"` | **Offset unit**, adjusts the unit of the various offsets |
 | `Mode` | Enum | `"Modern"` | **Judgment mode**, selects the game's judgment and scoring mode (old frame / new frame) |
 | `DisplayCriticalPerfect` | Boolean | `false` | **Show Critical judgments**, shows Critical judgments |
@@ -166,6 +167,7 @@ The step of `AudioOffset`, `JudgeOffset`, `AnswerOffset`, `TouchPanelOffset`, `S
 | `SensorPosition` | Enum | `"MainScreen"` | **Sensor display position**, selects where the sensor areas are shown |
 | `SensorStyle` | Enum | `"RedGreen"` | **Sensor display style**, selects how the sensor areas are shown |
 | `SensorOpacity` | Integer | `20` | **Sensor opacity**, adjusts the display strength. Range `10`–`90`, step `10` |
+| `TouchRadiusDisplay` | Enum | `"Disable"` | **Touch radius overlay**, shows the judgment radius of each contact. Cyan dots are sensors and orange diamonds are buttons; A is red, B blue, C green, D yellow and E purple |
 
 #### Display enum values
 
@@ -202,6 +204,9 @@ The step of `AudioOffset`, `JudgeOffset`, `AnswerOffset`, `TouchPanelOffset`, `S
 | `SensorStyle` | `Brightness` | Brightness |
 | | `RedGreen` | Red-green |
 | | `Classic` | Classic |
+| `TouchRadiusDisplay` | `Disable` | Disabled |
+| | `Base` | Base radius and the sensor that is finally hit |
+| | `All` | Everything in `Base`, plus the radius and hit state of each sensor group A–E |
 
 ### Volume — volume settings
 
@@ -410,26 +415,31 @@ This menu is only shown when `Common.RecordMode` is `"FFmpeg"`.
 
 | Item | Type | Default value | Meaning |
 | --- | --- | --- | --- |
-| `PreferredEncoder` | Enum | `"Hardware"` | **Preferred encoder**, prefers this encoder for encoding when available |
+| `AndroidCaptureMode` | Enum | `"Auto"` | **Android capture mode**, selects how frames reach the hardware encoder. Android only |
+| `PreferredEncoder` | Enum | `"Hardware"` | **Preferred encoder**, prefers this encoder for encoding when available. Android always uses hardware encoding and does not have this item |
 | `EncodingFormat` | Enum | `"H264"` | **Encoding format**, the codec used when recording |
 | `FrameRate` | Integer | `60` | **Frame rate**, the recording frame rate. Range `30`–`240`, step `30` |
 | `RateControlMode` | Enum | `"VBR"` | **Rate control**, selects constant or variable bitrate control |
 | `BitRate` | Integer | `4000000` | **Bitrate**, the base bitrate when recording. Minimum `100000`, step `50000` |
 | `MaximumBitRate` | Integer | `8000000` | **Maximum bitrate**, the maximum bitrate in VBR mode. Shown only for `"VBR"`. Minimum `100000`, step `50000` |
 | `ResolutionScale` | Float | `1.0` | **Resolution scale**, the actual resolution multiplier of the recording. Range `0.25`–`1`, step `0.25` |
+| `AudioGain` | Float | `1.0` | **Recording gain**, adjusts the recorded volume without affecting playback. Range `0`–`1`, step `0.05` |
 | `ContainerFormat` | Enum | `"MP4"` | **Container format** <mark>Hidden</mark> |
 
 #### Encoding enum values
 
 | Item | Value | Meaning |
 | --- | --- | --- |
+| `AndroidCaptureMode` | `Auto` | Prefers direct Vulkan input and falls back to compatibility mode when it is not supported |
+| | `Surface` | Direct Vulkan input only; supports H.264 and HEVC only |
+| | `Compatibility` | Reads the frames back and passes them to MediaCodec |
 | `PreferredEncoder` | `Software` | Software encoding |
 | | `Hardware` | Hardware encoding |
 | `EncodingFormat` | `H264` | H.264 / AVC |
 | | `HEVC` | H.265 / HEVC |
 | | `VP9` | VP9 |
 | | `AV1` | AV1 |
-| | `MPEG4` | MPEG-4 Part 2 |
+| | `MPEG4` | MPEG-4 Part 2, not available on Android |
 | `RateControlMode` | `CBR` | Constant bitrate |
 | | `VBR` | Variable bitrate |
 | `ContainerFormat` | `MP4` | MP4 |
@@ -454,8 +464,10 @@ This menu is only shown when `Common.RecordMode` is `"FFmpeg"`.
 | Item | Type | Default value | Meaning |
 | --- | --- | --- | --- |
 | `DisplayOffset` | Float | `0.0` | **Frame offset**, compensates for frame latency. Minimum `0`; the step follows the offset unit. Do not change this unless you are sure |
+| `LegacyAnswerSound` | Boolean | `false` | **Legacy answer sound**, plays the answer sounds from the frame loop instead of the sample-aligned answer track. Reload the chart after changing this |
 | `MaxQueuedFrames` | Integer | `2` | **Maximum queued frames** <mark>Hidden</mark>, the maximum number of frames allowed to wait in the queue to be processed. Not written on mobile |
 | `FrameTimingDiagnostics` | Boolean | `false` | **Frame timing diagnostics** <mark>Hidden</mark>, writes frame timing diagnostics |
+| `InputTimestampJudge` | Boolean | `true` | **Judge by input time** <mark>Hidden</mark>, judges a press at the time it happened. When disabled, the time of the frame that sampled the input is used |
 | `TapPoolCapacity` | Integer | `96` | **Tap object pool capacity** <mark>Hidden</mark>, defaults to `48` on mobile |
 | `HoldPoolCapacity` | Integer | `96` | **Hold object pool capacity** <mark>Hidden</mark>, defaults to `48` on mobile |
 | `TouchPoolCapacity` | Integer | `64` | **Touch object pool capacity** <mark>Hidden</mark> |

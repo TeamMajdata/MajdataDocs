@@ -25,6 +25,10 @@ The default output is MP4, stored in the `RecordOutputs` folder under the game d
 - When `RateControlMode` is `VBR`, you can set `MaximumBitRate`; adjust it yourself if the streaming or upload platform has bitrate limits.
 - Recording consumes GPU, CPU and storage. Check the free space before a long recording.
 
+### Recording volume
+
+`Encoding.AudioGain` adjusts the recorded volume. The master volume `Volume.Global` does not affect it. With WASAPI or ASIO, the [channel volume](/en/majdataplay/configuration/configuration#audio-channel-—-channel-volume-desktop-only) does not affect it either.
+
 ### Mobile
 
 Both Android and iOS can use the `FFmpeg` mode. Output files are stored in `RecordOutputs` under the app data directory:
@@ -59,3 +63,9 @@ Once a recording mode is enabled, a camera icon appears below Xiaoxiao Lanbai on
 ::: tip
 Whether you use OBS or FFmpeg, the recording status icon shows whether the current recorder is connected and whether it is recording.
 :::
+
+When you record with FFmpeg, the result screen shows the save status. You can continue once saving has finished:
+
+- Saving recording: the file is being saved; the elapsed time is shown
+- Recording saved: the file is in `RecordOutputs`
+- Could not save recording: check the [log](/en/majdataplay/faq#how-do-i-view-majdataplay-logs)

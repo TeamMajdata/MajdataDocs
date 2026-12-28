@@ -71,3 +71,15 @@
 
 - 打开[配置文件](/majdataplay/configuration/#android)中的 `system-settings.json`
 - 参照 [Windows 部分](/majdataplay/configuration/online#windows)
+
+## 成绩上传
+
+登录后游玩在线谱面, 成绩会在结算时自动上传. 使用变速、自动播放、判定模式等 Mod 时不会上传.
+
+上传内容包括:
+
+- 达成率、DX 分数和 Combo 状态
+- 各类音符的判定数量, 以及使用的判定模式
+- 输入记录: 游玩过程中每次按下和松开按键、触摸区的时间
+
+输入记录不完整或超出服务器的大小限制时, 只上传成绩.

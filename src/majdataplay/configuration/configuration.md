@@ -110,6 +110,7 @@
 | `AnswerOffset` | 浮点 | `0.0` | **正解音偏移**, 调整正解音播放时机 (不影响判定). 左调提前, 右调延后. 不确定请勿调整 |
 | `TouchPanelOffset` | 浮点 | `0.0` | **内屏输入偏移**, 补偿触摸输入延迟. Fast 多向左调, Late 多向右调 |
 | `EnableJudgeTimingGauge` | 布尔 | `false` | **显示判定偏移指示器**, 显示实时判定偏移与平均判定位置 |
+| `AutoAdjustAudioOffset` | 布尔 | `true` | **自动调节 A 判**, 进入歌曲时测量谱面偏移并写入谱面设置, 之后直接使用保存的结果. 测量结果不可靠时不会应用 |
 | `OffsetUnit` | 枚举 | `"Frame"` | **偏移单位**, 调整各类偏移的单位 |
 | `Mode` | 枚举 | `"Modern"` | **判定模式**, 选择游戏判定和分数模式 (旧框 / 新框) |
 | `DisplayCriticalPerfect` | 布尔 | `false` | **显示 Critical 判定**, 显示 Critical 判定 |
@@ -166,6 +167,7 @@
 | `SensorPosition` | 枚举 | `"MainScreen"` | **传感器显示位置**, 选择传感器分区的显示位置 |
 | `SensorStyle` | 枚举 | `"RedGreen"` | **传感器显示风格**, 选择传感器分区的显示风格 |
 | `SensorOpacity` | 整数 | `20` | **传感器透明度**, 调整显示强度. 范围 `10`~`90`, 步进 `10` |
+| `TouchRadiusDisplay` | 枚举 | `"Disable"` | **显示触摸半径**, 显示每个触点的判定半径. 青色圆点为内屏, 橙色菱形为外键; A 红、B 蓝、C 绿、D 黄、E 紫 |
 
 #### Display 枚举取值
 
@@ -202,6 +204,9 @@
 | `SensorStyle` | `Brightness` | 亮暗 |
 | | `RedGreen` | 红绿 |
 | | `Classic` | 经典 |
+| `TouchRadiusDisplay` | `Disable` | 禁用 |
+| | `Base` | 基本半径与最终命中的分区 |
+| | `All` | 在 `Base` 基础上显示 A~E 各组的半径与命中状态 |
 
 ### Volume —— 音量设定
 
@@ -410,26 +415,31 @@
 
 | 项 | 类型 | 默认值 | 中文含义 |
 | --- | --- | --- | --- |
-| `PreferredEncoder` | 枚举 | `"Hardware"` | **首选编码器**, 设定编码时优先使用的编码器 (如果可用) |
+| `AndroidCaptureMode` | 枚举 | `"Auto"` | **Android 录制方式**, 选择画面送入硬件编码器的方式. 仅 Android 存在 |
+| `PreferredEncoder` | 枚举 | `"Hardware"` | **首选编码器**, 设定编码时优先使用的编码器 (如果可用). Android 固定使用硬件编码, 不存在该项 |
 | `EncodingFormat` | 枚举 | `"H264"` | **编码格式**, 设定录制视频时使用的编码格式 |
 | `FrameRate` | 整数 | `60` | **帧率**, 录制帧率. 范围 `30`~`240`, 步进 `30` |
 | `RateControlMode` | 枚举 | `"VBR"` | **码率控制**, 选择恒定码率或可变码率 |
 | `BitRate` | 整数 | `4000000` | **码率**, 设定录制视频时的基本码率. 最小 `100000`, 步进 `50000` |
 | `MaximumBitRate` | 整数 | `8000000` | **最大码率**, 设定使用 VBR 录制视频时的最大码率. 仅 `"VBR"` 时显示. 最小 `100000`, 步进 `50000` |
 | `ResolutionScale` | 浮点 | `1.0` | **分辨率缩放**, 设定录制视频时的实际分辨率倍率. 范围 `0.25`~`1`, 步进 `0.25` |
+| `AudioGain` | 浮点 | `1.0` | **内录增益**, 调整录制音量, 不影响播放. 范围 `0`~`1`, 步进 `0.05` |
 | `ContainerFormat` | 枚举 | `"MP4"` | **容器格式** <mark>隐藏</mark> |
 
 #### Encoding 枚举取值
 
 | 项 | 取值 | 中文含义 |
 | --- | --- | --- |
+| `AndroidCaptureMode` | `Auto` | 优先使用 Vulkan 直送, 不支持时改用兼容模式 |
+| | `Surface` | 仅使用 Vulkan 直送, 仅支持 H.264 和 HEVC |
+| | `Compatibility` | 回读画面后送入 MediaCodec |
 | `PreferredEncoder` | `Software` | 软件编码 |
 | | `Hardware` | 硬件编码 |
 | `EncodingFormat` | `H264` | H.264 / AVC |
 | | `HEVC` | H.265 / HEVC |
 | | `VP9` | VP9 |
 | | `AV1` | AV1 |
-| | `MPEG4` | MPEG-4 Part 2 |
+| | `MPEG4` | MPEG-4 Part 2, Android 不可选 |
 | `RateControlMode` | `CBR` | 恒定码率 |
 | | `VBR` | 可变码率 |
 | `ContainerFormat` | `MP4` | MP4 |
@@ -454,8 +464,10 @@
 | 项 | 类型 | 默认值 | 中文含义 |
 | --- | --- | --- | --- |
 | `DisplayOffset` | 浮点 | `0.0` | **帧偏移**, 补偿帧延迟. 最小 `0`, 步进随偏移单位变化. 不确定请勿调整 |
+| `LegacyAnswerSound` | 布尔 | `false` | **旧版正解音**, 改用逐帧触发的正解音, 而不是按采样对齐的正解音轨. 切换后需要重新进入谱面 |
 | `MaxQueuedFrames` | 整数 | `2` | **最大排队帧数** <mark>隐藏</mark>, 允许排队等待处理的最大帧数. 移动端不写入 |
 | `FrameTimingDiagnostics` | 布尔 | `false` | **帧时序诊断** <mark>隐藏</mark>, 输出帧时序诊断信息 |
+| `InputTimestampJudge` | 布尔 | `true` | **按输入时间判定** <mark>隐藏</mark>, 按实际按下的时间判定. 关闭后按采样到输入的那一帧的时间判定 |
 | `TapPoolCapacity` | 整数 | `96` | **Tap 对象池容量** <mark>隐藏</mark>, 移动端默认为 `48` |
 | `HoldPoolCapacity` | 整数 | `96` | **Hold 对象池容量** <mark>隐藏</mark>, 移动端默认为 `48` |
 | `TouchPoolCapacity` | 整数 | `64` | **Touch 对象池容量** <mark>隐藏</mark> |

@@ -71,3 +71,15 @@ Older versions stored the online settings under the `Online` category of `settin
 
 - Open `system-settings.json` from the [configuration files](/en/majdataplay/configuration/#android).
 - Follow the [Windows instructions](/en/majdataplay/configuration/online#windows).
+
+## Score upload
+
+When you are signed in and play an online chart, the score is uploaded automatically on the result screen. Scores are not uploaded when you use mods such as playback speed, autoplay or judgment style.
+
+The upload contains:
+
+- Achievement, DX score and combo status
+- The number of each judgment per note type, and the judgment style used
+- Input record: the time of every press and release of the buttons and touch sensors during the play
+
+If the input record is incomplete or exceeds the server's size limit, only the score is uploaded.

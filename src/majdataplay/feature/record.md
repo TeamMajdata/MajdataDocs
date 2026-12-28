@@ -25,6 +25,10 @@ MajdataPlay 支持两种录制方式:
 - `RateControlMode` 为 `VBR` 时可以设置 `MaximumBitRate`; 直播或上传平台有码率限制时请自行调整.
 - 录制会占用 GPU、CPU 和存储空间. 长时间录制前请确认剩余空间.
 
+### 录制音量
+
+录制音量由 `Encoding.AudioGain` 调整, 不受主音量 `Volume.Global` 影响. 使用 WASAPI 或 ASIO 时, 也不受[声道音量](/majdataplay/configuration/configuration#audio-channel-——-声道音量-仅桌面端)影响.
+
 ### 移动端
 
 Android 和 iOS 都可以使用 `FFmpeg` 模式. 输出文件位于应用数据目录下的 `RecordOutputs`:
@@ -59,3 +63,9 @@ OBS 模式仅支持桌面端. 本功能的原理是请小小蓝白帮你按录�
 ::: tip
 无论是 OBS 还是 FFmpeg, 录制状态图标都表示当前录制器是否连接和是否正在录制.
 :::
+
+使用 FFmpeg 录制时, 结算界面会显示保存状态, 保存结束后才能继续:
+
+- 保存录像中: 正在保存, 并显示已用时间
+- 录像已保存: 文件已写入 `RecordOutputs`
+- 录像保存失败: 请查看[日志](/majdataplay/faq#如何查看-majdataplay-的日志)

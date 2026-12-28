@@ -29,6 +29,8 @@ The keyboard keys correspond to the 8 button ring positions in the game. If you 
 
 On the song selection screen the 1P triangle button is used for sort / search; the sort and search pages require you to confirm by touching the screen, to avoid accidental key presses.
 
+Search matches the title, artist, charter, coauthors, level, description and tags. Coauthors are only available for online charts.
+
 ## During play
 
 | Action | Default input |

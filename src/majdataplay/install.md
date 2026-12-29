@@ -141,3 +141,11 @@ iOS 分为稳定版和测试版, 其中测试版有 TestFlight 和 .ipa 文件, 
     }
   ]"
 />
+
+## 开源鸿蒙 (OpenHarmony) {#openharmony}
+
+[下载 ARM64 测试包（.hap）](https://github.com/TeamMajdata/MajdataPlay/releases/download/openharmony-nightly/MajdataPlay-OpenHarmony-arm64-nightly.hap)，适用于 OpenHarmony 5.0.1（API 13）及以上版本。
+
+[OpenHarmony Nightly](https://github.com/TeamMajdata/MajdataPlay/releases/tag/openharmony-nightly) 独立于其他平台的 Nightly。推送到 [`platform/OpenHarmony`](https://github.com/TeamMajdata/MajdataPlay/tree/platform/OpenHarmony) 分支的代码通过测试并成功构建后，发布页会更新为新的 HAP。
+
+测试包使用团结引擎的开发签名，部分设备可能拒绝安装。需要自行签名时，请参考[团结引擎编译指南](https://github.com/TeamMajdata/MajdataPlay/blob/platform/OpenHarmony/Doc/Tuanjie_guide.md)。

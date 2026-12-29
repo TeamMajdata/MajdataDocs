@@ -20,9 +20,7 @@
 | [macOS](/majdataplay/install#macos) | 支持 | macOS 12 | ARM64 |
 | [Android](/majdataplay/install#android) | 支持 | Android 7.1 | ARM64、ARMv7 |
 | [iOS](/majdataplay/install#ios) | 支持 | iOS 15 | ARM64 |
-| [开源鸿蒙 (OpenHarmony)](https://github.com/TeamMajdata/MajdataPlay/tree/platform/OpenHarmony) | 开发中 | 5.0.1 (API 13) | ARM64 |
-
-开源鸿蒙版暂无发布构建，需要[使用团结引擎自行编译](https://github.com/TeamMajdata/MajdataPlay/blob/platform/OpenHarmony/Doc/Tuanjie_guide.md)。
+| [开源鸿蒙 (OpenHarmony)](/majdataplay/install#openharmony) | 开发中 | 5.0.1 (API 13) | ARM64 |
 
 ### 功能支持
 

@@ -141,3 +141,11 @@ Android には安定版とナイトリー版があります。
     }
   ]"
 />
+
+## OpenHarmony
+
+[ARM64 版のテスト用 HAP をダウンロード](https://github.com/TeamMajdata/MajdataPlay/releases/download/openharmony-nightly/MajdataPlay-OpenHarmony-arm64-nightly.hap)できます。OpenHarmony 5.0.1（API 13）以降に対応しています。
+
+[OpenHarmony Nightly](https://github.com/TeamMajdata/MajdataPlay/releases/tag/openharmony-nightly) には専用のリリースページがあります。[`platform/OpenHarmony`](https://github.com/TeamMajdata/MajdataPlay/tree/platform/OpenHarmony) ブランチへのプッシュ後、テストとビルドが成功すると、最新の HAP が公開されます。
+
+この HAP は Tuanjie エンジンの開発用署名を使用しているため、端末によってはインストールできません。自分で署名する場合は、[Tuanjie エンジンのビルド手順](https://github.com/TeamMajdata/MajdataPlay/blob/platform/OpenHarmony/Doc/Tuanjie_guide.md)（中国語）を参照してください。

@@ -144,9 +144,9 @@ Android には安定版とナイトリー版があります。
 
 ## OpenHarmony
 
-テスト版は OpenHarmony 5.0.1（API 13）以降を搭載した ARM64 端末に対応しています。[`platform/OpenHarmony`](https://github.com/TeamMajdata/MajdataPlay/tree/platform/OpenHarmony) ブランチへのプッシュ後、テストとビルドが成功すると専用の Nightly リリースが更新されます。
+テスト版は OpenHarmony 5.0.1（API 13）以降を搭載した ARM64 端末に対応しています。OpenHarmony 版は他のプラットフォーム向けのビルドと同じ Nightly リリースで配布されます。
 
-1. [OpenHarmony Nightly](https://github.com/TeamMajdata/MajdataPlay/releases/tag/openharmony-nightly) の **Assets** から `MajdataPlay-OpenHarmony-<バージョン>-<YYYYMMDD>-<コミットハッシュの先頭7文字>-nightly.arm64-v8a.zip` をダウンロードします。
+1. [Nightly](https://github.com/TeamMajdata/MajdataPlay/releases/tag/nightly) の **Assets** から `MajdataPlay-OpenHarmony-<バージョン>-<YYYYMMDD>-<コミットハッシュの先頭7文字>-nightly.arm64-v8a.zip` をダウンロードします。
 2. ZIP を展開し、ZIP と同じ名前の `.hap` ファイルをインストールします。
 
-この HAP は Tuanjie エンジンの開発用署名を使用しているため、端末によってはインストールできません。自分で署名する場合は、[Tuanjie エンジンのビルド手順](https://github.com/TeamMajdata/MajdataPlay/blob/platform/OpenHarmony/Doc/Tuanjie_guide.md)（中国語）を参照してください。
+この HAP は Tuanjie エンジンの開発用署名を使用しているため、端末によってはインストールできません。自分で署名する場合は、[Tuanjie エンジンのビルド手順](https://github.com/TeamMajdata/MajdataPlay/blob/feafb84805ea2d90d395bb54c2c95fc6650aeebb/Doc/Tuanjie_guide.md)（中国語）を参照してください。

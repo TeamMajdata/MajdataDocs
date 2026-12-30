@@ -144,9 +144,9 @@ Android has stable and nightly versions.
 
 ## OpenHarmony
 
-The ARM64 test build requires a device with OpenHarmony 5.0.1 (API 13) or later. The dedicated nightly release updates when a push to [`platform/OpenHarmony`](https://github.com/TeamMajdata/MajdataPlay/tree/platform/OpenHarmony) passes the tests and the build succeeds.
+The ARM64 test build requires OpenHarmony 5.0.1 (API 13) or later. The OpenHarmony package is published alongside the other platform builds in the same Nightly release.
 
-1. Under **Assets** on the [OpenHarmony Nightly](https://github.com/TeamMajdata/MajdataPlay/releases/tag/openharmony-nightly) page, download `MajdataPlay-OpenHarmony-<version>-<YYYYMMDD>-<7-character commit hash>-nightly.arm64-v8a.zip`.
+1. Under **Assets** on the [Nightly](https://github.com/TeamMajdata/MajdataPlay/releases/tag/nightly) page, download `MajdataPlay-OpenHarmony-<version>-<YYYYMMDD>-<7-character commit hash>-nightly.arm64-v8a.zip`.
 2. Extract the ZIP and install the `.hap` file with the same base name.
 
-The HAP uses Tuanjie’s development signature. Some devices may refuse to install it. To sign your own build, see the [Tuanjie build guide](https://github.com/TeamMajdata/MajdataPlay/blob/platform/OpenHarmony/Doc/Tuanjie_guide.md) (in Chinese).
+The HAP uses Tuanjie’s development signature. Some devices may refuse to install it. To sign your own build, see the [Tuanjie build guide](https://github.com/TeamMajdata/MajdataPlay/blob/feafb84805ea2d90d395bb54c2c95fc6650aeebb/Doc/Tuanjie_guide.md) (in Chinese).
